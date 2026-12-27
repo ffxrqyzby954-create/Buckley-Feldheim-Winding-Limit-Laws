@@ -1,6 +1,6 @@
 # Limit laws for Gaussian winding with superlinear variance
 
-Zhouding Liu · 27 December 2026 · AI-assisted preprint without independent peer review.
+Zhouding Liu · 27 December 2026 · Preprint without independent peer review.
 
 [PDF](Superlinear.pdf) · [Source](Superlinear.tex) · [Machine-readable statement](result.json) · [Citation](CITATION.cff)
 

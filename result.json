@@ -1,7 +1,7 @@
 {
   "repo": "Buckley-Feldheim-Winding-Limit-Laws",
   "title": "Limit laws for Gaussian winding with superlinear variance",
-  "description": "Buckley–Feldheim, PTRF 172 (2018), first question in §2.1. Gaussian winding between linear and quadratic variance. Spectral CLT criterion and simultaneous realization of all subsequential laws. AI-assisted preprint.",
+  "description": "Buckley–Feldheim, PTRF 172 (2018), first question in §2.1. Gaussian winding between linear and quadratic variance. Spectral CLT criterion and simultaneous realization of all subsequential laws. Preprint.",
   "question": "The winding of stationary Gaussian processes, §2.1, first open question. Asymptotic behavior in the case of nonlinear variance. This paper treats the intermediate regime and uses the companion quadratic and linear results.",
   "result": "For centered proper stationary Gaussian processes with finite second spectral moment in the superlinear subquadratic regime, the centered winding is asymptotically a complex Gaussian quadratic form times a possible independent scale. The CLT is equivalent to absence of an atom at the mean and vanishing maximal relative spectral bin mass. One absolutely continuous compactly supported spectrum realizes all permitted subsequential laws in the atomless case. No covariance decay is assumed.",
   "source_doi": "10.1007/s00440-017-0816-7",
@@ -38,7 +38,7 @@
   "author": "Zhouding Liu",
   "date": "2026-12-27",
   "version": "1.0.0",
-  "status": "AI-assisted preprint. No independent peer review. No priority certification.",
+  "status": "Preprint. No independent peer review. No priority certification.",
   "manuscript": "Superlinear.pdf",
   "source": "Superlinear.tex",
   "checks": "check.py"
