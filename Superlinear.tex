@@ -1,0 +1,311 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.02in,includeheadfoot,headheight=12pt,headsep=7pt,footskip=15pt]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\setlength{\footskip}{11pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\de}{\mathrm d}
+\newcommand{\lo}{\underline{\gamma}}
+\newcommand{\hi}{\overline{\gamma}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\author{Zhouding Liu}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Zhouding Liu}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,d}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\title[Superlinear winding variance]{Limit laws for Gaussian winding with superlinear variance}
+\subjclass[2020]{Primary 60F05, 60G15. Secondary 42A38, 11B30, 60H07}
+\keywords{Gaussian winding, long-range dependence, second chaos, spectral concentration, additive energy}
+\hypersetup{pdftitle={Limit laws for Gaussian winding with superlinear variance},
+pdfkeywords={Buckley Feldheim nonlinear variance, winding CLT, second chaos, Freiman theorem, subsequential limits}}
+\begin{document}
+\begin{abstract}
+We describe winding fluctuations of a proper complex stationary Gaussian process when the
+variance grows faster than linearly but slower than quadratically. With no atoms, a quadratic
+form gives the fluctuations up to a negligible mean-square error. We characterize normal
+convergence by the spectral masses in intervals of length $1/T$. A single process with a compactly
+supported spectral density realizes every allowed subsequential law. An atom at the spectral
+mean gives an independent random scale. No covariance decay is required. To treat singular
+spectra we use a fourth-power Fourier estimate based on inverse theorems of additive combinatorics.
+\end{abstract}
+\maketitle
+
+\section{The intermediate regime}
+Buckley and Feldheim \cite[\S2.1, first question]{BF} asked about winding with nonlinear variance.
+Consider a centered proper complex stationary Gaussian process of unit variance with spectral
+probability of finite second moment, not supported at one point. We use the convention $e^{-itx}$.
+Proper means that the covariance without conjugation vanishes. Translate the spectrum by its mean
+to put the mean at zero, which only changes the winding by a deterministic drift.
+Write $W_T$ for the centered increment of the argument on $[0,T]$ in radians.
+The quadratic case, including its $L^2$ limit on division by $T$, is given in \cite{Atoms}.
+The linear case is treated in \cite{Normal}. Here we assume
+\begin{equation}\label{regime}
+            \Var W_T/T\longrightarrow\infty,\qquad \Var W_T/T^2\longrightarrow0 .
+\end{equation}
+By \cite[Theorem 1]{Atoms} the only possible atom is at zero in the translated spectrum.
+After positive rescaling the process is $F+Z$, where $F$ has centered nonatomic spectral
+probability $\nu$ and $Z$ is an independent proper complex Gaussian constant of variance
+$a/(1-a)$ if the original atom has mass $a$ (take $Z=0$ if $a=0$).
+Put
+\[
+ r=\widehat\nu,\qquad L_T=\int_{-T}^T(T-|t|)|r'(t)|^2\dd t,\qquad
+ m_j(T)=\int_{[j/T,(j+1)/T)} |x|\nu(dx),\quad j\in\mathbb Z.
+\]
+Then $r'\notin L^2$ and $L_T/T\to\infty$. Indeed $r'\in L^2$ would give linear variance by
+\cite{Atoms}. Define $D_T(u)=\int_0^T e^{-itu}\dd t$ and the self-adjoint operator on $L^2(\nu)$
+with kernel
+\[
+              A_T(x,y)=-\tfrac12(x+y)D_T(x-y).
+\]
+Its centered Gaussian quadratic form $Q_T$ uses the spectral noise of $F$. In an eigenbasis it
+has law $\sum_j\lambda_j(T)(E_j-1)$, where $\lambda_j(T)$ are the eigenvalues and $E_j$ are
+independent exponentials of mean one, independent of $Z$.
+
+\begin{theorem}\label{main}
+Under \eqref{regime},
+\[
+ \|W_T-e^{-|Z|^2}Q_T\|_2=o(\sqrt{L_T}),\qquad
+ \Var W_T\sim\frac{1-a}{1+a}L_T,\qquad L_T\asymp T^2\sum_j m_j(T)^2.
+\]
+The standardized winding converges to a standard normal exactly when
+\[
+          a=0\qquad\text{and}\qquad
+ \frac{\max_j m_j(T)}{(\sum_j m_j(T)^2)^{1/2}}\longrightarrow0.
+\]
+Every subsequential limit is of the form
+\begin{equation}\label{laws}
+ \frac{e^{-|Z|^2}}{\sqrt{\E e^{-2|Z|^2}}}
+ \left(\sqrt{1-\sum_j c_j^2}\,N+\sum_j c_j(E_j-1)\right),
+ \qquad c_j\in\R,\quad\sum_j c_j^2\le1 ,
+\end{equation}
+where $N$ is an independent standard normal. The coefficients come from subsequential limits
+of the eigenvalues divided by the Hilbert--Schmidt norm, ordered by decreasing modulus.
+Conversely, for each $0\le a<1$ a single process realizes all the laws \eqref{laws} along
+subsequences. Its nonatomic part can have a compactly supported density separated from zero.
+\end{theorem}
+
+\section{A Fourier estimate without decay}
+\begin{lemma}\label{fourth}
+Let $\eta$ be a compactly supported nonatomic probability measure on $\R$.
+Set $p_i=\eta([i/T,(i+1)/T))$ for $i\in\mathbb Z$ and $S_T=\sum_i p_i^2$.
+If $TS_T\to\infty$, then
+\begin{equation}\label{small}
+ \int_{-T}^{T}|\widehat\eta(t)|^4\dd t=o(TS_T).
+\end{equation}
+The assertion holds along any sequence on which $TS_T\to\infty$.
+If $TS_T$ stays bounded the integral is bounded.
+\end{lemma}
+\begin{proof}
+For any finite positive measure $\beta$ put
+$S_T(\beta)=\sum_i\beta([i/T,(i+1)/T))^2$. Then
+\begin{equation}\label{bins}
+ \int_{-T}^T (1-|t|/T)|\widehat\beta(t)|^2\dd t
+ \asymp T S_T(\beta),\qquad
+ \int_{-T}^T|\widehat\beta(t)|^2\dd t\le C T S_T(\beta).
+\end{equation}
+Indeed the triangular integral has kernel $T(\sin(Tx/2)/(Tx/2))^2$, bounded below by $cT$
+on a single bin of differences $|x|\le1/T$. For bins at index distance $j$ the kernel is at
+most $CT/(1+j^2)$. Sum using Cauchy--Schwarz. Doubling $T$ proves the second bound.
+Applied to $\eta*\eta$, it gives an upper bound $CT\|p*p\|_{\ell^2}^2$ for the fourth integral,
+since the sum of two bins meets at most two consecutive bins.
+Young's inequality gives $\|p*p\|_2\le\sqrt{S_T}$.
+
+Suppose, along a sequence with $TS_T\to\infty$, that $\|p*p\|_2\ge c\sqrt{S_T}$ for some $c>0$.
+Write $S=S_T$. Discard entries above $MS$ and below $\epsilon S$. The former have total mass at
+most $1/M$, the latter squared norm at most $\epsilon S$. By Young's inequality the retained
+sequence $b$ satisfies $\|b*b\|_2\ge c\sqrt S/2$ for fixed large $M$ and small $\epsilon$.
+Its support $A$ has size at most $1/(\epsilon S)$. Since
+$\|b*b\|_2^2\le (MS)^4 E(A)$, the number $E(A)$ of solutions to
+$i+j=k+l$ in $A$ is at least $c' S^{-3}$. Hence $|A|\asymp S^{-1}$ and $E(A)\gtrsim |A|^3$.
+By the Balog--Szemer\'edi--Gowers and Freiman theorems in the integers \cite{TV},
+a subset $A'\subset A$ of size $\gtrsim S^{-1}$ lies in a generalized arithmetic progression
+\[
+ P=\left\{b_0+\sum_{\ell=1}^r k_\ell b_\ell:0\le k_\ell<L_\ell,\ k_\ell\in\mathbb Z\right\},
+ \qquad r=O(1),\qquad \prod_\ell L_\ell=O(S^{-1}).
+\]
+Here all implicit constants may depend on $c$. Properness is unnecessary.
+
+Choose one representation per element of $A'$. Pass to a subsequence with fixed rank and each
+length either fixed or tending to infinity. Freeze the fixed coordinates on a slice retaining a
+fixed positive fraction of the selected representations. Denote the resulting selected set by $A''$.
+Let $\gamma_T$ be the law of the progression divided by $T$ on this slice, using independent
+uniform coordinates. A fixed positive fraction lies in a fixed compact interval since it represents
+$A''/T$. For each varying coordinate, conditioning on the others shows that $L_\ell |b_\ell|/T$
+is bounded. Indeed an interval of length $D$ catches at most $1+DT/|b_\ell|$ values if
+$b_\ell\ne0$. The translated origin is therefore bounded too. After passing to limits of the
+origin and the scaled steps $L_\ell b_\ell/T$, the weak limit of $\gamma_T$ is a translate of a
+convolution of uniform interval laws, allowing zero lengths. It is either absolutely continuous or
+a single atom.
+
+On the other hand $\sum_{i\in A''}p_i\delta_{i/T}$ has mass bounded below and is dominated by
+$C\gamma_T$. It has a nonzero subsequential limit, dominated also by the singular part of $\eta$.
+Indeed moving points to bin endpoints changes distances by at most $1/T$ and the selected bins
+have total length $O(1/(TS))\to0$, so their absolutely continuous mass vanishes.
+A nonzero singular nonatomic measure cannot be dominated by either possible limit of $\gamma_T$.
+This contradiction proves the lemma.
+\end{proof}
+
+\section{Reduction to a quadratic form}
+Write $\beta(dx)=|x|\nu(dx)$. Replacing $xy$ in
+$L_T=\iint xy |D_T(x-y)|^2\nu(dx)\nu(dy)$ by $|xy|$ costs at most two, since
+$4|xy|\le(x-y)^2$ when $xy<0$. Thus \eqref{bins} gives
+$L_T\asymp T^2 S_T(\beta)$ for large $T$.
+
+For every $\epsilon>0$,
+\begin{equation}\label{rare}
+ |\{t\in[-T,T]:|r(t)|>\epsilon\}|=o(L_T/T).
+\end{equation}
+Indeed truncate $\nu$ to $\delta\le|x|\le M$ losing mass below $\epsilon/2$. This compact
+restriction is dominated by $\delta^{-1}\beta$. Its Fourier fourth integral is $o(L_T/T)$
+by Lemma~\ref{fourth} after normalization. To see this along any subsequence, pass further so
+that $T$ times its bin square sum stays bounded or tends to infinity. The assertion follows by
+the fourth moment bound.
+
+For the mixed process the normalized covariance is $c=a+(1-a)r$.
+The variance formula of \cite[Theorem 2]{Atoms} gives
+\[
+ \Var W_T=\int_{-T}^T (T-|t|)\frac{(1-a)^2 |r'(t)|^2}{1-|a+(1-a)r(t)|^2}\dd t+O(1).
+\]
+The quotient is bounded by the second spectral moment, by subtracting the mean from the
+exponential in its derivative and using Cauchy--Schwarz. Hence \eqref{rare} discards
+$|r|>\epsilon$ at cost $o(L_T)$, also in $L_T$ itself. On the complement the multiplier of
+$|r'|^2$ differs from $(1-a)/(1+a)$ by $O_a(\epsilon)$. This proves the variance equivalent.
+
+Condition now on $Z=z$. The projection of $W_T$ onto the $(1,1)$ complex Wiener chaos of $F$
+is exactly $e^{-|z|^2}Q_T$. Here the $(1,1)$ chaos is the closed span of the centered products
+of a Gaussian linear form and a conjugate linear form. For detail, smooth the angular integrand to
+\[
+ \Im\{F'(t)h_b(F(t))\},\qquad h_b(w)=(1-e^{-b|w+z|^2})/(w+z).
+\]
+Since $F'$ and $F$ are independent at each time, the required part of $h_b$ is its projection on
+$\bar F$. Its coefficient by Gaussian integration by parts is
+$\E b e^{-b|F+z|^2}=b(1+b)^{-1}\exp(-b|z|^2/(1+b))$.
+The imaginary part of $F'\bar F$ integrates to $Q_T$ by symmetrizing the two frequencies.
+The smoothed integrals converge in $L^2$ at each fixed $z,T$ by the covariance identity in
+\cite[Lemma 3 and the following paragraph]{Normal}. That argument for fixed $T$ only uses the
+finite second spectral moment, since $|r'|^2/(1-|r|^2)$ is bounded.
+This proves the projection assertion by letting $b\to\infty$.
+
+Finally $\E Q_T^2=\|A_T\|_{\HS}^2=L_T+O(1)$, by
+$(x+y)^2/4=xy+(x-y)^2/4$. Since $\E e^{-2|Z|^2}=(1-a)/(1+a)$,
+orthogonality conditional on $Z$ and the variance equivalent give the claimed $L^2$ reduction.
+
+\section{Spectral concentration and limit laws}
+Replace $(x+y)/2$ in $A_T$ by $\operatorname{sgn}(x)\sqrt{|xy|}\ind_{\{xy>0\}}$.
+The difference of the two factors has modulus at most $|x-y|/2$, so the change in
+Hilbert--Schmidt norm is at most one. The new operator is a signed direct sum on the two
+half-lines. Up to sign, the nonzero eigenvalues of each block are those of the positive
+operator
+\[
+ B_T(\beta_\pm)=\int v_x\otimes v_x^*\,\beta_\pm(dx),\qquad
+             v_x(t)=e^{itx}\quad(0\le t\le T)
+\]
+on $L^2[0,T]$, where $\beta_\pm$ restrict $\beta$ to the respective half-lines.
+This is the equality of the nonzero spectra of $V^*V$ and $VV^*$ for the corresponding
+Fourier integral operator. The positive-frequency block has negative sign in the quadratic form.
+
+The larger block norm is comparable to $T\max_j m_j(T)$. Test on a normalized exponential
+at the center of a heaviest bin for the lower bound. For the upper bound let
+$g(x)=\int_0^T f(t)e^{-itx}\dd t$. On a bin $I$,
+\[
+ \sup_I |g|^2\le 2T\int_I|g|^2+2T^{-1}\int_I|g'|^2 .
+\]
+Sum after multiplying by the bin masses and use Plancherel and $\|tf\|_2\le T\|f\|_2$.
+The bounded perturbation is negligible compared with $\sqrt{L_T}$.
+
+For clarity we include the distributional argument (compare the real second-chaos closure
+theorem discussed in \cite{NP}). Normalize the eigenvalues to have squared sum one and sort
+by modulus. Pass to a coordinatewise convergent subsequence, with limits $c_j$.
+After the first $k$ coefficients all moduli are at most $(k+1)^{-1/2}$.
+For fixed $t$ the log characteristic function of $u(E_1-1)$ is
+$-t^2u^2/2+O_t(|u|^3)$ at $u=0$. Thus the remaining log characteristic function differs from
+that of a Gaussian of the same variance by $O_t(k^{-1/2})$. Let the subsequence index and then
+$k$ tend to infinity. This proves \eqref{laws}, including convergence along every such subsequence.
+The variable in parentheses has fourth moment $3+6\sum c_j^4$, by independence and $L^4$
+convergence. Multiplying by the independent normalized scale strictly increases this moment
+when $a>0$. Hence normal convergence is equivalent to $a=0$ and vanishing maximum normalized
+eigenvalue in modulus, giving precisely the bin condition.
+
+\section{One spectral density for all the limits}
+Choose a sequence of finite real lists $u_n=(u_{nj})_{j\le k_n}$ of Euclidean norm one,
+without zero entries, for which the laws $\sum_j u_{nj}(E_j-1)$ have every law in
+the parentheses of \eqref{laws} as a subsequential limit. For example repeat a countable
+dense subset of the union of the finite unit spheres, each member infinitely often.
+Truncate any desired list and divide the missing squared mass equally among many small
+coefficients. The preceding characteristic function argument proves the assertion.
+
+We construct a positive finite measure $\beta$ on $[-2,-1]\cup[1,2]$ with equal mass on each
+side. At stage $n$ assign a distinct point $\xi_{nj}$ in the interior of the half-interval with
+sign opposite to $u_{nj}$, and plan mass $w_n|u_{nj}|$ near that point.
+Take $0<w_n<1$ tending to zero so fast that
+\[
+ w_{n+1}(1+\|u_{n+1}\|_1)\le 2^{-n}w_n .
+\]
+Add bounded constant densities on the two half-intervals to balance the total masses, choosing
+both constants positive. This can be done in advance since the planned masses are summable.
+
+Choose $T_n$ increasing to infinity and then spread each planned mass at stage $n$ uniformly
+on a sufficiently small interval about its point. We specify the choices in Hilbert--Schmidt
+norm for the two time-domain operators above, divided by $T_n w_n$.
+\begin{enumerate}
+\item The background and earlier stages have a fixed square-integrable density at this step.
+Their unscaled Hilbert--Schmidt norms are $O_n(\sqrt{T_n})$ by Plancherel applied to the
+kernel $\widehat\beta(s-t)$ of the corresponding part. Choose $T_n$ so that their scaled
+norms are below $1/n$ and $T_n w_n^2\ge n$.
+\item The finitely many vectors $v_{\xi_{nj}}/\sqrt{T_n}$ become orthonormal in the limit of
+their Gram matrix. Increase $T_n$ so the scaled point-mass operators are within $1/n$ of
+operators with the same coefficients $|u_{nj}|$ on orthonormal vectors, by orthonormalizing
+with the inverse square root of each Gram matrix.
+\item At this fixed $T_n$, continuity of $x\mapsto v_x$ permits intervals so narrow that
+spreading the masses costs less than $1/n$ in the scaled norm. All future stages together
+cost $o(1)$ since their unscaled trace is at most $T_n\sum_{l>n}w_l\|u_l\|_1$.
+\end{enumerate}
+Consequently the signed block quadratic form divided by $T_nw_n$ is within $o(1)$ in $L^2$
+of the prescribed finite law under a coupling. Indeed use the same complex white noise for
+the operators on each time space, independently on the two sides. Centered quadratic forms
+are isometric for the Hilbert--Schmidt norm. Their standard deviations converge to one.
+
+Now take $\nu(dx)=C|x|^{-1}\beta(dx)$ with normalizing constant $C$. Its mean is zero by
+balance. This fixed factor cancels after standardization, and the initial bounded perturbation
+is negligible since $T_nw_n\to\infty$. The bound $T_nw_n^2\ge n$ implies $L_{T_n}/T_n\to\infty$,
+hence $L_T/T\to\infty$ by monotonicity. Nonatomicity and \cite{Atoms} give \eqref{regime},
+also after adding the independent constant of the indicated variance. The reduction now
+proves simultaneous realization of all limits and completes Theorem~\ref{main}. \hfill$\square$
+
+\medskip
+\noindent\textit{Research note.} This AI-assisted preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{Atoms} Z. Liu, \emph{The exceptional frequency for the winding of a stationary Gaussian process},
+\href{https://github.com/ffxrqyzby954-create/Buckley-Feldheim-Gaussian-Winding-Atoms}{companion preprint}, 2026.
+\bibitem{Normal} Z. Liu, \emph{Normal approximation for Gaussian winding about an arbitrary point},
+\href{https://github.com/ffxrqyzby954-create/Buckley-Feldheim-Quantitative-Winding-CLT}{companion preprint}, 2026.
+\bibitem{NP} I. Nourdin and G. Poly, \emph{Convergence in law in the second Wiener/Wigner chaos},
+\href{https://arxiv.org/abs/1205.2684}{arXiv:1205.2684}.
+\bibitem{BF} J. Buckley and N. Feldheim, \emph{The winding of stationary Gaussian processes},
+Probab. Theory Related Fields \textbf{172} (2018), 583--614.
+\href{https://doi.org/10.1007/s00440-017-0816-7}{doi:10.1007/s00440-017-0816-7}.
+\href{https://arxiv.org/abs/1606.08208}{arXiv:1606.08208}.
+\bibitem{TV} T. Tao and V. Vu, \emph{Additive Combinatorics}, Cambridge Studies in Advanced
+Mathematics 105, Cambridge University Press, 2006, Chapters 2 and 5.
+\end{thebibliography}
+\end{document}

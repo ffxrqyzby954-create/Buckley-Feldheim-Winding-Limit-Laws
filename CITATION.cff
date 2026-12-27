@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: Please cite the manuscript and its version. This is an AI-assisted research preprint,
+  without independent peer review.
+title: Limit laws for Gaussian winding with superlinear variance
+type: generic
+authors:
+- family-names: Liu
+  given-names: Zhouding
+version: 1.0.0
+date-released: '2026-12-27'
+repository-code: https://github.com/ffxrqyzby954-create/Buckley-Feldheim-Winding-Limit-Laws
+keywords:
+- Buckley Feldheim first open problem
+- Gaussian winding
+- nonlinear variance
+- long-range dependence
+- second Wiener chaos
+- Gaussian quadratic forms
+- subsequential limit laws
+- spectral concentration
+- additive energy
+- Freiman theorem
+abstract: For centered proper stationary Gaussian processes with finite second spectral moment
+  in the superlinear subquadratic regime, the centered winding is asymptotically a complex Gaussian
+  quadratic form times a possible independent scale. The CLT is equivalent to absence of an
+  atom at the mean and vanishing maximal relative spectral bin mass. One absolutely continuous
+  compactly supported spectrum realizes all permitted subsequential laws in the atomless case.
+  No covariance decay is assumed.
